@@ -5,12 +5,16 @@ import { PostList } from "@/components/post-list"
 import { ARTICLES, ASIDES } from "@/lib/posts"
 import { seo } from "@/lib/seo"
 
+// Matches the .prose link style so the intro reads like the rest of the site.
+const introLink =
+  "underline decoration-purple-400/40 decoration-dashed underline-offset-4 transition-colors hover:text-purple-700 hover:decoration-purple-600/60 dark:decoration-purple-400/50 dark:hover:text-purple-300"
+
 export const Route = createFileRoute("/")({
   head: () =>
     seo({
-      title: "Nik Cubrilovic | AI, Data Engineering & Tech",
+      title: "Nik Cubrilovic | Data and AI engineering, infosec",
       description:
-        "Engineer writing about AI, data engineering, and tech. Long-form articles and observations on technology.",
+        "Nik Cubrilovic, an engineer in Sydney, writing about agents, evals, model training and security. Runs nineprimes and builds Revised and squirrelscan.",
       path: "/",
     }),
   component: HomePage,
@@ -23,17 +27,29 @@ function HomePage() {
   return (
     <div className="mx-auto max-w-4xl px-6 py-12">
       <div className="mb-16">
-        <h1 className="sr-only">Nik Cubrilovic - Engineer</h1>
+        <h1 className="sr-only">Nik Cubrilovic</h1>
         <p className="text-lg leading-relaxed text-foreground">
-          I write about AI, data engineering, and tech. Building systems,
-          exploring ideas, and writing down what I learn along the way.
+          I'm Nik Cubrilovic, an engineer in Sydney working across data, AI and
+          security. I run{" "}
+          <a href="https://nineprimes.com" className={introLink}>
+            nineprimes
+          </a>
+          , an Anthropic Cyber Verification Program partner, and I'm building{" "}
+          <a href="https://getrevised.com" className={introLink}>
+            Revised
+          </a>{" "}
+          and{" "}
+          <a href="https://squirrelscan.com" className={introLink}>
+            squirrelscan
+          </a>
+          . I write here about agents, evals, model training and the practical
+          end of building with LLMs.
         </p>
         <Link
           href="/about"
-          className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-highlight"
+          className="mt-5 inline-flex items-center rounded-md border border-border px-3 py-1.5 text-sm text-foreground transition-colors hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-500"
         >
-          Read more about me
-          <ArrowRight className="h-3.5 w-3.5" />
+          More about me
         </Link>
       </div>
 

@@ -1,4 +1,4 @@
-import { Github, Mail, Twitter } from "lucide-react"
+import { Github, Linkedin, Mail, Twitter } from "lucide-react"
 import { Link } from "@/components/link"
 import { NewsletterSignup } from "@/components/newsletter-signup"
 
@@ -26,13 +26,22 @@ export function SiteFooter() {
             </div>
             <div className="flex gap-4">
               <a
-                href="https://twitter.com/dir"
+                href="https://x.com/dir"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
               >
-                <Twitter className="h-4 w-4" />
+                <Twitter className="h-4 w-4" aria-hidden="true" />
                 Twitter
+              </a>
+              <a
+                href="https://www.linkedin.com/in/nikcub/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+              >
+                <Linkedin className="h-4 w-4" aria-hidden="true" />
+                LinkedIn
               </a>
               <a
                 href="https://github.com/nc9"

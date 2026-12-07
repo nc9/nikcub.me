@@ -3,6 +3,8 @@ import { ArrowLeft } from "lucide-react"
 import { Link } from "@/components/link"
 import { getPageMeta, loadPage } from "@/lib/pages"
 import { seo } from "@/lib/seo"
+import { SITE_URL } from "@/lib/utils"
+import { siteConfig } from "@/lib/site"
 
 export const Route = createFileRoute("/$")({
   loader: async ({ params }) => {
@@ -13,13 +15,30 @@ export const Route = createFileRoute("/$")({
   head: ({ params }) => {
     const meta = getPageMeta(params._splat ?? "")
     if (!meta) return {}
-    return seo({
+    const head = seo({
       title: meta.title,
       description:
         meta.excerpt || "Engineer writing about AI, data, and tech",
       path: `/${meta.slug}`,
       image: meta.featureImage,
     })
+    if (meta.slug !== "about") return head
+    // The about page is the profile page for the site's Person entity.
+    const profileLd = {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/about#page`,
+      url: `${SITE_URL}/about`,
+      name: meta.title,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: { "@id": `${SITE_URL}/#person`, name: siteConfig.name },
+    }
+    return {
+      ...head,
+      scripts: [
+        { type: "application/ld+json", children: JSON.stringify(profileLd) },
+      ],
+    }
   },
   component: PageView,
 })
